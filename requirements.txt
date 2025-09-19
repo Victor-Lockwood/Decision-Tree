@@ -1,3 +1,4 @@
-numpy
-pandas
+jupyter==1.0.0
+numpy==1.26.3
+pandas==1.5.1
 treelib
