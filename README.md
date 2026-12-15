@@ -4,10 +4,10 @@
 This implementation loads the training, dev and test discretized datasets into three separate pandas dataframes.  I used the dev dataset while I was building up the 
 implementation since it's small and easy to manage and can provide smaller outputs through the notebook to show each piece works, but actual training took place using the training dataset.  
 I first built up the functions leading up to the generation of a decision tree, starting with calculations for information gain for the whole dataset and for each feature, calculations of 
-Gini for the whole dataset and each feature, and feature selection based on these values.  I then define node classes, Node, InternalNode and LeafNode, the latter two extending Node.  Then, 
-I have the decision tree construction method, which follows the ID3 algorithm described in the slides.  If I were to do this again, I would find a better way to keep track of the original dataset, 
+Gini for the whole dataset and each feature, and feature selection based on these values. I then define node classes, Node, InternalNode and LeafNode, the latter two extending Node.  Then, 
+I have the decision tree construction method, which follows the ID3 algorithm described in the slides. If I were to do this again, I would find a better way to keep track of the original dataset, 
 as right now you have to pass the training set in twice (once as the partition of the current node and again as a reference to the full set), which is awkward for anyone using it.  I then have a 
-visualization builder that makes use of treelib which I didn't use much, but was handy for debugging.  Then, I have methods that make a decision based on the current node and dataset row and 
+visualization builder that makes use of treelib which I didn't use much, but was handy for debugging. Then, I have methods that make a decision based on the current node and dataset row and 
 another to classify a given set based on a specified tree (making use of the $make_decision$ method), which returns a dataframe with columns 'Actual Label' and 'Classified Label'.  That result 
 is fed into another method that calculates confusion matrix statistics and returns them as a dictionary of statistic-name and statistic value pairs.  I have a final method that classifies a dataset by 
 labeling every row as the majority in order to compare a tree from a baseline it should always perform better than.
